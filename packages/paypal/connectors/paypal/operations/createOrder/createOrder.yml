@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.paypal.createOrder
+name: PayPal — Create order
+description: Create an order (intent CAPTURE) from a purchase_units array.
+script: connectors/paypal/operations/createOrder/createOrder.py
+input:
+  paypal_alias: { type: string, required: true, description: PayPal connector instance alias. }
+  intent: { type: string, required: false, default: CAPTURE, description: CAPTURE or AUTHORIZE. }
+  purchase_units: { type: any, required: true, description: Array of purchase units (amount...). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Order (id, links). }
+ui:
+  mode: form
+  operation: createOrder
+  fields:
+    - { name: intent, label: Intent, type: text }
+    - { name: purchase_units, label: Purchase units (JSON), type: code, language: json, required: true }

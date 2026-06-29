@@ -1,0 +1,6 @@
+name: paypal
+version: 1.0.0
+description: PayPal Orders v2 — create and capture orders (OAuth2 client credentials).
+hidden: true
+dependencies:
+  - httpx

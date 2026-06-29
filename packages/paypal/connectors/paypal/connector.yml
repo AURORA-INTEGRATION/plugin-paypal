@@ -1,0 +1,32 @@
+kind: connector
+id: common.connectors.paypal
+type: paypal
+name: PayPal
+description: PayPal Orders v2 — create and capture orders (OAuth2 client credentials).
+icon: Wallet
+fields:
+  client_id:
+    type: string
+    required: true
+    description: PayPal app client id.
+  client_secret:
+    type: string
+    required: true
+    secret: true
+    description: PayPal app secret.
+  environment:
+    type: string
+    required: false
+    default: live
+    options: [live, sandbox]
+    description: live or sandbox.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/paypal/client.py
+operations:
+  - common.connectors.paypal.createOrder
+  - common.connectors.paypal.captureOrder
+ui:
+  color: "#003087"
+  group: Payments
+  menu: PayPal

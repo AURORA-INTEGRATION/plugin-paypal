@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.paypal.captureOrder
+name: PayPal — Capture order
+description: Capture an approved order by id.
+script: connectors/paypal/operations/captureOrder/captureOrder.py
+input:
+  paypal_alias: { type: string, required: true, description: PayPal connector instance alias. }
+  order_id: { type: string, required: true, description: Order id to capture. }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Capture result. }
+ui:
+  mode: form
+  operation: captureOrder
+  fields:
+    - { name: order_id, label: Order id, type: text, required: true }
